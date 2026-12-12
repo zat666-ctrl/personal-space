@@ -17,7 +17,7 @@
  * purged on activate.
  */
 
-const CACHE_VERSION = 'personal-space-v9-suika-boot-__SUIKA_BUILD__';
+const CACHE_VERSION = 'personal-space-v10-aurora-__SUIKA_BUILD__';
 const SHELL_CACHE = 'mykk-shell-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'mykk-runtime-' + CACHE_VERSION;
 
@@ -30,6 +30,9 @@ const SHELL_ASSETS = [
     './favicon.png',
     './personal-space.css',
     './personal-space.js',
+    './aurora.css',
+    './aurora.js',
+    './landscape.js',
     './games/',
     './games/index.html',
     './games/shared.css',

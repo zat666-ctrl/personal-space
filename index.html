@@ -1,31 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MyKK — a customizable browser start page with search, bookmarks, weather, calendar, notepad, stocks, and more. Single HTML file. Works offline. Open source.">
-    <meta name="keywords" content="start page, new tab, browser dashboard, homepage, customizable, self-hosted, open source, bookmarks, weather, notepad, calendar">
+    <meta name="description" content="个人数字桌面，集中管理常用网站、待办、专注时钟、快速便签、知识库和私人文件。">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://start.mykk.us/">
-    <meta property="og:title" content="MyKK Dashboard — Your Browser's Start Page">
-    <meta property="og:description" content="A customizable browser start page with search, bookmarks, weather, calendar, notepad, stocks, and more. Single HTML file. Works offline.">
-    <meta property="og:image" content="https://mykk.us/screenshot.webp">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MyKK Dashboard — Your Browser's Start Page">
-    <meta name="twitter:description" content="A customizable browser start page with search, bookmarks, weather, calendar, notepad, stocks, and more.">
-    <meta name="twitter:image" content="https://mykk.us/screenshot.webp">
-    <link rel="canonical" href="https://start.mykk.us/">
+    <meta property="og:url" content="https://zat666-ctrl.github.io/personal-space/">
+    <meta property="og:title" content="Personal Space · Aurora">
+    <meta property="og:description" content="个人数字桌面，集中管理常用网站、待办、专注时钟、快速便签、知识库和私人文件。">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Personal Space · Aurora">
+    <meta name="twitter:description" content="个人数字桌面，集中管理常用网站、待办、专注时钟、快速便签、知识库和私人文件。">
+    <link rel="canonical" href="https://zat666-ctrl.github.io/personal-space/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
     <!-- PWA / installable app -->
     <link rel="manifest" href="manifest.webmanifest">
-    <meta name="theme-color" content="#667eea">
+    <meta name="theme-color" content="#090e1c">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="MyKK">
+    <meta name="apple-mobile-web-app-title" content="Personal Space">
     <link rel="apple-touch-icon" href="favicon.png">
-    <title>MyKK Dashboard</title>
+    <title>Personal Space · Aurora</title>
     <!-- Plausible analytics — loads only on the hosted dashboard. Self-hosted or
          downloaded copies of this file never phone home. -->
     <script>
@@ -4101,62 +4098,18 @@
 
     </style>
     <link rel="stylesheet" href="personal-space.css">
+    <link rel="stylesheet" href="aurora.css">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "MyKK Dashboard",
-        "url": "https://start.mykk.us",
-        "description": "A customizable browser start page with search, bookmarks, weather, calendar, notepad, stocks, and more. Single HTML file. Works offline. Open source.",
+        "name": "Personal Space · Aurora",
+        "url": "https://zat666-ctrl.github.io/personal-space/",
+        "description": "个人数字桌面，集中管理常用网站、待办、专注时钟、快速便签、知识库和私人文件。",
         "applicationCategory": "BrowserApplication",
         "operatingSystem": "Any",
-        "browserRequirements": "Requires a modern web browser",
-        "offers": [
-            {
-                "@type": "Offer",
-                "name": "Free",
-                "price": "0",
-                "priceCurrency": "USD"
-            },
-            {
-                "@type": "Offer",
-                "name": "Pro",
-                "price": "12",
-                "priceCurrency": "USD",
-                "billingIncrement": "P1Y"
-            }
-        ],
-        "featureList": [
-            "Multi-engine search (Google, Bing, DuckDuckGo, Brave, Yahoo, Ecosia, Startpage)",
-            "Drag-and-drop bookmarks with auto-detected favicons",
-            "Mini calendar with month navigation",
-            "Clock and date with 12/24h format",
-            "Personalized greeting and motivational quotes",
-            "Notepad with Plain Text, Rich Text, and Markdown modes",
-            "Paint canvas with brush, shapes, text, and export",
-            "Webcam mirror with selfie countdown",
-            "Live weather and interactive radar map",
-            "Stock quotes via Yahoo Finance",
-            "RSS feed reader",
-            "Ambient focus sounds",
-            "Daily focus and to-do list",
-            "iFrame widget embeds",
-            "Donetick task integration",
-            "X/Twitter feed embed",
-            "Light and dark theme with system detection",
-            "Custom backgrounds (gradient, color, image)",
-            "Google cloud sync via Firebase",
-            "Export and import settings",
-            "Works 100% offline",
-            "Single HTML file (~400 KB)"
-        ],
-        "author": {
-            "@type": "Person",
-            "name": "Michal Ferber",
-            "url": "https://github.com/MichalAFerber"
-        },
-        "screenshot": "https://mykk.us/screenshot.webp",
-        "softwareVersion": "1.0.0",
+        "softwareVersion": "2.0",
+        "isBasedOn": "https://github.com/MichalAFerber/mykk.us-dashboard",
         "license": "https://opensource.org/licenses/MIT"
     }
     </script>
@@ -4164,7 +4117,7 @@
     <style id="custom-css-injection"></style>
 </head>
 <body>
-    <a href="#main-dashboard" class="skip-to-content">Skip to dashboard</a>
+    <a href="#main-dashboard" class="skip-to-content">跳到桌面</a>
 
     <!-- Screensaver / idle-clock overlay (kiosk / always-on displays) -->
     <div id="screensaver-overlay" role="presentation" aria-hidden="true">
@@ -4174,53 +4127,8 @@
         </div>
     </div>
 
-    <!-- SEO content for crawlers (visually hidden, not aria-hidden so it's indexable) -->
-    <div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">
-        <h1>MyKK Dashboard — Your Browser's Start Page, Reimagined</h1>
-        <p>MyKK is a free, open-source browser start page and new tab dashboard. It runs as a single HTML file (~400 KB) with no server, no Docker, and no build tools required. Download it from <a href="https://github.com/MichalAFerber/mykk.us-dashboard/blob/main/index.html">GitHub</a>, open it in your browser, and customize it to your liking. Or use the hosted Cloud Dashboard at <a href="https://start.mykk.us">start.mykk.us</a>.</p>
-        <h2>Free Features</h2>
-        <ul>
-            <li>Multi-engine search bar — Google, Bing, DuckDuckGo, Brave, Yahoo, Ecosia, Startpage</li>
-            <li>Drag-and-drop bookmarks with auto-detected favicons from dashboardicons.com or custom CDN icons</li>
-            <li>Mini calendar with month navigation</li>
-            <li>Clock and date widget with 12/24 hour format</li>
-            <li>Personalized greeting and motivational quotes</li>
-            <li>Notepad with Plain Text, Rich Text, and Markdown modes with live preview</li>
-            <li>Paint canvas with brush, shapes, text, eraser — export as PNG or PDF</li>
-            <li>Webcam mirror with selfie countdown timer</li>
-            <li>Light, dark, and system theme detection</li>
-            <li>Custom backgrounds — gradients, solid colors, or image URL</li>
-            <li>Google cloud sync via Firebase</li>
-            <li>Export and import settings as JSON</li>
-            <li>Works 100% offline with localStorage</li>
-            <li>Drag-and-drop widget layout on a 12-column CSS grid</li>
-            <li>Bookmark folders with collapsible groups</li>
-        </ul>
-        <h2>Pro Features</h2>
-        <ul>
-            <li>Live weather and interactive radar map with Rain, Clouds, Temperature, and Wind layers</li>
-            <li>Stock quotes via Yahoo Finance with optional Marketstack API</li>
-            <li>RSS feed reader</li>
-            <li>Ambient focus sounds — rain, fireplace, ocean, forest, and more</li>
-            <li>Daily focus widget and to-do list</li>
-            <li>iFrame widget embeds for Google Calendar, RSS, Twitter, or any URL</li>
-            <li>Donetick chore and task integration</li>
-            <li>X/Twitter timeline feed embed</li>
-            <li>Dashboard pages for different contexts</li>
-        </ul>
-        <h2>About MyKK</h2>
-        <p>MyKK is created by <a href="https://github.com/MichalAFerber">Michal Ferber</a>. The dashboard is open source under the MIT license. Install the <a href="https://chrome.google.com/webstore/detail/ipeboldhljgjleidbklaanchekkdnjlo">Chrome extension</a> to replace your new tab page automatically. Visit <a href="https://mykk.us">mykk.us</a> for documentation, pricing, and support.</p>
-        <nav>
-            <a href="https://mykk.us">Website</a>
-            <a href="https://mykk.us/docs">Documentation</a>
-            <a href="https://mykk.us/roadmap">Roadmap</a>
-            <a href="https://mykk.us/support">Support</a>
-            <a href="https://mykk.us/privacy">Privacy Policy</a>
-            <a href="https://mykk.us/terms">Terms of Service</a>
-            <a href="https://mykk.us/changelog">Release Notes</a>
-            <a href="https://github.com/MichalAFerber/mykk.us-dashboard">GitHub</a>
-        </nav>
-    </div>
+    <!-- Based on MyKK Dashboard by Michal Ferber, MIT license. -->
+    <noscript>请启用 JavaScript 以使用 Personal Space 个人桌面。</noscript>
     <div class="wallpaper" id="wallpaper" aria-hidden="true"></div>
     <div class="overlay" id="overlay" aria-hidden="true"></div>
     <div class="weather-animation" id="weather-animation" aria-hidden="true"></div>
@@ -4553,48 +4461,48 @@
         <div class="settings-page-header">
             <button class="settings-back-btn" id="settings-back" aria-label="Back to dashboard">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-                Back to Dashboard
+                返回桌面
             </button>
-            <h2 class="settings-page-title">Settings</h2>
+            <h2 class="settings-page-title">设置</h2>
             <div style="width: 160px;"></div>
         </div>
 
         <div class="settings-page-body">
             <!-- Table of Contents -->
             <nav class="settings-toc">
-                <a href="#section-cloud">Cloud Sync</a>
-                <a href="#section-appearance">Appearance</a>
-                <a href="#section-widgets">Widgets</a>
-                <a href="#section-toolbar">Toolbar Buttons</a>
-                <a href="#section-behavior">Behavior &amp; Shortcuts</a>
+                <a href="#section-cloud">云同步</a>
+                <a href="#section-appearance">经典桌面外观</a>
+                <a href="#section-widgets">经典组件</a>
+                <a href="#section-toolbar">经典工具栏</a>
+                <a href="#section-behavior">行为与快捷键</a>
                 <a href="#section-iframe" id="toc-iframe" class="hidden">iFrame Widgets <span class="toc-pro-badge">Pro</span></a>
                 <a href="#section-rss" id="toc-rss" class="hidden">RSS Feeds <span class="toc-pro-badge">Pro</span></a>
                 <a href="#section-ics" id="toc-ics" class="hidden">Calendar Feeds <span class="toc-pro-badge">Pro</span></a>
                 <a href="#section-integrations" id="toc-integrations" class="hidden">Integrations <span class="toc-pro-badge">Pro</span></a>
-                <a href="#section-data">Data</a>
+                <a href="#section-data">数据</a>
                 <a href="https://mykk.us/docs" target="_blank" rel="noopener">Docs ↗</a>
-                <button class="settings-save" id="save-settings" style="margin-top: 16px; width: 100%;">Save Settings</button>
+                <button class="settings-save" id="save-settings" style="margin-top: 16px; width: 100%;">保存设置</button>
             </nav>
 
             <div class="settings-page-content">
 
                 <!-- Cloud Sync (Supabase) -->
                 <div class="settings-section" id="section-cloud">
-                    <h3 class="settings-section-title">Personal Space Cloud</h3>
+                    <h3 class="settings-section-title">个人空间云同步</h3>
 
                     <div class="cloud-sync-status" id="cloud-sync-status">
                         <div class="cloud-sync-signed-out" id="cloud-signed-out">
-                            <p class="settings-help" style="margin-bottom: 16px;">Sign in with email and password to sync navigation, notes, and private files across devices.</p>
+                            <p class="settings-help" style="margin-bottom: 16px;">使用邮箱和密码登录，跨设备同步导航、笔记和私人文件。</p>
                             <div class="personal-space-auth-form">
-                                <input class="settings-input" id="cloud-email" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address">
-                                <input class="settings-input" id="cloud-password" type="password" autocomplete="current-password" minlength="8" placeholder="Password (8+ characters)" aria-label="Password">
+                                <input class="settings-input" id="cloud-email" type="email" autocomplete="email" placeholder="邮箱地址" aria-label="邮箱地址">
+                                <input class="settings-input" id="cloud-password" type="password" autocomplete="current-password" minlength="8" placeholder="密码（至少 8 个字符）" aria-label="Password">
                                 <div class="personal-space-auth-actions">
-                                    <button class="settings-action-btn cloud-signin-btn" id="cloud-signin-btn">Sign In</button>
-                                    <button class="settings-action-btn" id="cloud-signup-btn">Create Account</button>
+                                    <button class="settings-action-btn cloud-signin-btn" id="cloud-signin-btn">登录</button>
+                                    <button class="settings-action-btn" id="cloud-signup-btn">注册账号</button>
                                 </div>
                                 <div class="personal-space-status" id="cloud-auth-message" role="status"></div>
                             </div>
-                            <p class="settings-help" style="margin-top: 12px;">Private data is stored in Supabase and restricted to your user account by Row Level Security.</p>
+                            <p class="settings-help" style="margin-top: 12px;">数据存储在 Supabase，通过行级安全策略限制账号访问。</p>
                         </div>
                         <div class="cloud-sync-signed-in hidden" id="cloud-signed-in">
                             <div class="cloud-user-info">
@@ -4609,21 +4517,21 @@
                                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
                                     </svg>
-                                    Save to Cloud
+                                    保存到云端
                                 </button>
                                 <button class="settings-action-btn" id="cloud-pull-btn">
                                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
                                     </svg>
-                                    Load from Cloud
+                                    从云端加载
                                 </button>
                                 <button class="settings-action-btn cloud-signout-btn" id="cloud-signout-btn">
-                                    Sign Out
+                                    退出登录
                                 </button>
                             </div>
                             <div class="cloud-sync-indicator" id="cloud-sync-indicator">
                                 <span class="sync-dot"></span>
-                                <span id="cloud-sync-text">Synced</span>
+                                <span id="cloud-sync-text">已同步</span>
                             </div>
                         </div>
                     </div>
@@ -4632,41 +4540,41 @@
 
                 <!-- Appearance -->
                 <div class="settings-section" id="section-appearance">
-                    <h3 class="settings-section-title">Appearance</h3>
+                    <h3 class="settings-section-title">经典桌面外观</h3>
                     <div class="settings-group">
-                        <label class="settings-label">Theme</label>
+                        <label class="settings-label">主题</label>
                         <div class="bg-type-toggle">
-                            <button class="bg-type-btn" data-theme="light">Light</button>
-                            <button class="bg-type-btn active" data-theme="dark">Dark</button>
-                            <button class="bg-type-btn" data-theme="system">System</button>
+                            <button class="bg-type-btn" data-theme="light">浅色</button>
+                            <button class="bg-type-btn active" data-theme="dark">深色</button>
+                            <button class="bg-type-btn" data-theme="system">跟随系统</button>
                         </div>
                     </div>
                     <div class="settings-group">
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-high-contrast">
-                            <span>High Contrast Mode</span>
+                            <span>高对比度模式</span>
                         </label>
-                        <small class="settings-help">A dedicated accessibility theme — pure black surfaces, white text and borders, and a strong focus outline for maximum readability. Overrides the theme above.</small>
+                        <small class="settings-help">使用黑底白字和明显的焦点边框，覆盖上方的主题设置。</small>
                     </div>
                     <div class="settings-group">
-                        <label class="settings-label">Page Title</label>
+                        <label class="settings-label">页面标题</label>
                         <input type="text" class="settings-input" id="page-title-input" placeholder="MyKK Dashboard">
                     </div>
                     <div class="settings-group">
-                        <label class="settings-label">Favicon URL</label>
+                        <label class="settings-label">站点图标地址</label>
                         <input type="text" class="settings-input" id="favicon-url-input" placeholder="https://example.com/favicon.png">
-                        <small class="settings-help">URL to a .ico or .png image. Leave blank for the default MyKK icon.</small>
+                        <small class="settings-help">填入 ICO 或 PNG 图片地址，留空使用默认图标。</small>
                     </div>
                     <div class="settings-group">
-                        <label class="settings-label">Background Type</label>
+                        <label class="settings-label">背景类型</label>
                         <div class="bg-type-toggle">
-                            <button class="bg-type-btn active" data-type="gradient">Gradient</button>
-                            <button class="bg-type-btn" data-type="color">Solid Color</button>
-                            <button class="bg-type-btn" data-type="image">Image URL</button>
+                            <button class="bg-type-btn active" data-type="gradient">渐变</button>
+                            <button class="bg-type-btn" data-type="color">纯色</button>
+                            <button class="bg-type-btn" data-type="image">图片地址</button>
                         </div>
                     </div>
                     <div class="settings-group" id="gradient-settings">
-                        <label class="settings-label">Gradient Presets</label>
+                        <label class="settings-label">预设渐变</label>
                         <div class="color-presets">
                             <button class="color-preset" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);" data-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)"></button>
                             <button class="color-preset" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" data-gradient="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"></button>
@@ -4679,83 +4587,83 @@
                         </div>
                     </div>
                     <div class="settings-group" id="color-settings" style="display: none;">
-                        <label class="settings-label">Background Color</label>
+                        <label class="settings-label">背景颜色</label>
                         <div class="color-picker-wrapper">
                             <input type="color" class="color-picker" id="bg-color" value="#1a1a2e">
                             <span id="color-value">#1a1a2e</span>
                         </div>
                     </div>
                     <div class="settings-group" id="image-settings" style="display: none;">
-                        <label class="settings-label">Image URL</label>
+                        <label class="settings-label">图片地址</label>
                         <input type="url" class="settings-input" id="bg-image-url" placeholder="https://example.com/image.jpg">
                     </div>
                     <div class="settings-group">
-                        <label class="settings-label">Shortcut Button Style</label>
+                        <label class="settings-label">网站图标样式</label>
                         <div class="bg-type-toggle">
-                            <button class="bg-type-btn active" data-favstyle="solid">Solid Color</button>
-                            <button class="bg-type-btn" data-favstyle="transparent">Transparent</button>
+                            <button class="bg-type-btn active" data-favstyle="solid">纯色</button>
+                            <button class="bg-type-btn" data-favstyle="transparent">透明</button>
                         </div>
                     </div>
                     <div class="settings-group" id="shortcut-color-settings">
-                        <label class="settings-label">Shortcut Icon Color</label>
+                        <label class="settings-label">图标颜色</label>
                         <div class="color-picker-wrapper">
                             <input type="color" class="color-picker" id="shortcut-icon-color" value="#667eea">
                             <span id="shortcut-icon-color-value">#667eea</span>
                         </div>
-                        <small class="settings-help">Default color for shortcut icons without a custom color</small>
+                        <small class="settings-help">未自定义颜色时使用此颜色。</small>
                     </div>
                     <div class="settings-group">
-                        <label class="settings-label">Bookmark Folders</label>
+                        <label class="settings-label">网站分组</label>
                         <div id="folder-management-list" style="margin-bottom: 8px;"></div>
                         <div style="display: flex; gap: 8px;">
-                            <input type="text" class="settings-input" id="new-folder-name" placeholder="New folder name" style="flex: 1;">
+                            <input type="text" class="settings-input" id="new-folder-name" placeholder="新分组名称" style="flex: 1;">
                             <button type="button" class="settings-action-btn" id="add-folder-btn" style="flex: none; padding: 10px 16px;">+ Add</button>
                         </div>
                     </div>
                     <div class="settings-group">
-                        <label class="settings-label">Custom CSS</label>
+                        <label class="settings-label">自定义 CSS</label>
                         <textarea class="settings-input" id="custom-css-input" rows="6" placeholder="/* Your own CSS — applied live. e.g. */&#10;.shortcut-name { font-weight: 600; }" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; line-height: 1.5; resize: vertical; white-space: pre;"></textarea>
-                        <small class="settings-help">Advanced: inject your own stylesheet to personalize the dashboard beyond the built-in themes. Applied instantly and saved with your settings.</small>
+                        <small class="settings-help">添加自定义样式，即时生效并随设置保存。</small>
                     </div>
                 </div>
 
                 <!-- Widgets & Layout -->
                 <div class="settings-section" id="section-widgets">
-                    <h3 class="settings-section-title">Widgets & Layout</h3>
-                    <small class="settings-help" style="margin-bottom: 12px; display: block;">Drag widget edges to resize. Drag from the top edge to reorder.</small>
+                    <h3 class="settings-section-title">经典桌面组件与布局</h3>
+                    <small class="settings-help" style="margin-bottom: 12px; display: block;">拖动边缘调整大小，拖动顶部调整顺序。</small>
 
                     <div class="settings-checkbox-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 12px;">
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-mini-calendar">
-                            <span>Mini Calendar</span>
+                            <span>迷你日历</span>
                         </label>
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-favorites" checked>
-                            <span>Shortcuts</span>
+                            <span>常用网站</span>
                         </label>
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-auto-refresh" checked>
-                            <span>Auto-refresh</span>
+                            <span>自动刷新</span>
                         </label>
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-greeting" checked>
-                            <span>Greeting</span>
+                            <span>问候语</span>
                         </label>
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-quotes" checked>
-                            <span>Quotes</span>
+                            <span>每日语录</span>
                         </label>
                     </div>
                     <!-- Greeting name setting -->
                     <div class="widget-settings-item" id="greeting-settings-extra">
                         <div class="settings-group">
-                            <label class="settings-label">Greeting Name</label>
+                            <label class="settings-label">问候称呼</label>
                             <input type="text" class="settings-input" id="greeting-name-input" placeholder="Enter your name">
                         </div>
                     </div>
                     <div class="widget-settings-item" id="auto-refresh-settings-extra" style="display: none;">
                         <div class="settings-group">
-                            <label class="settings-label">Refresh Interval (minutes)</label>
+                            <label class="settings-label">刷新间隔（分钟）</label>
                             <div class="zoom-slider-wrapper">
                                 <input type="range" class="settings-range" id="auto-refresh-minutes" min="0" max="60" value="15">
                                 <span id="auto-refresh-value">15</span>
@@ -4768,12 +4676,12 @@
                         <div class="widget-settings-header">
                             <label class="settings-checkbox">
                                 <input type="checkbox" id="toggle-date">
-                                <span>Date</span>
+                                <span>日期</span>
                             </label>
                         </div>
                         <div class="widget-settings-extra" id="date-settings-extra">
                             <div class="settings-group">
-                                <label class="settings-label">Date Format</label>
+                                <label class="settings-label">日期格式</label>
                                 <div class="bg-type-toggle date-format-grid">
                                     <button class="bg-type-btn" data-dateformat="daynum"></button>
                                     <button class="bg-type-btn" data-dateformat="dayname"></button>
@@ -4798,12 +4706,12 @@
                         <div class="widget-settings-header">
                             <label class="settings-checkbox">
                                 <input type="checkbox" id="toggle-time">
-                                <span>Clock</span>
+                                <span>时钟</span>
                             </label>
                         </div>
                         <div class="widget-settings-extra" id="time-settings-extra">
                             <div class="settings-group">
-                                <label class="settings-label">Time Format</label>
+                                <label class="settings-label">时间格式</label>
                                 <div class="bg-type-toggle">
                                     <button class="bg-type-btn active" data-timeformat="12h">12 Hour</button>
                                     <button class="bg-type-btn" data-timeformat="24h">24 Hour</button>
@@ -4812,7 +4720,7 @@
                             <div class="settings-group">
                                 <label class="settings-checkbox">
                                     <input type="checkbox" id="toggle-seconds">
-                                    <span>Show Seconds</span>
+                                    <span>显示秒数</span>
                                 </label>
                             </div>
                         </div>
@@ -4823,12 +4731,12 @@
                         <div class="widget-settings-header">
                             <label class="settings-checkbox">
                                 <input type="checkbox" id="toggle-search" checked>
-                                <span>Search Bar</span>
+                                <span>搜索栏</span>
                             </label>
                         </div>
                         <div class="widget-settings-extra" id="search-settings-extra">
                             <div class="settings-group">
-                                <label class="settings-label">Search Engines</label>
+                                <label class="settings-label">搜索引擎</label>
                                 <div class="engine-multi-select" id="engine-multi-select">
                                     <button type="button" class="engine-multi-select-trigger" id="engine-select-trigger">
                                         <span id="engine-select-label">Google</span>
@@ -4838,14 +4746,14 @@
                                 </div>
                             </div>
                             <div class="settings-group">
-                                <label class="settings-label">Default Engine</label>
+                                <label class="settings-label">默认引擎</label>
                                 <select class="default-engine-select" id="default-engine-select"></select>
                             </div>
                             <div class="settings-group">
-                                <label class="settings-label">Search Behavior</label>
+                                <label class="settings-label">搜索方式</label>
                                 <div class="bg-type-toggle">
-                                    <button class="bg-type-btn active" data-searchtab="new">New Tab</button>
-                                    <button class="bg-type-btn" data-searchtab="same">Same Tab</button>
+                                    <button class="bg-type-btn active" data-searchtab="new">新标签页</button>
+                                    <button class="bg-type-btn" data-searchtab="same">当前标签页</button>
                                 </div>
                             </div>
                         </div>
@@ -4854,84 +4762,84 @@
 
                 <!-- Toolbar Buttons -->
                 <div class="settings-section" id="section-toolbar">
-                    <h3 class="settings-section-title">Toolbar Buttons</h3>
+                    <h3 class="settings-section-title">经典工具栏</h3>
                     <div class="settings-checkbox-grid">
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-theme-btn" checked>
-                            <span>Theme Toggle</span>
+                            <span>切换主题</span>
                         </label>
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-fullscreen" checked>
-                            <span>Fullscreen</span>
+                            <span>全屏</span>
                         </label>
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-refresh" checked>
-                            <span>Refresh</span>
+                            <span>刷新</span>
                         </label>
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-camera" checked>
-                            <span>Webcam</span>
+                            <span>摄像头</span>
                         </label>
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-paint" checked>
-                            <span>Paint</span>
+                            <span>画板</span>
                         </label>
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-notepad" checked>
-                            <span>Notepad</span>
+                            <span>记事本</span>
                         </label>
                     </div>
                 </div>
 
                 <!-- Behavior & Shortcuts -->
                 <div class="settings-section" id="section-behavior">
-                    <h3 class="settings-section-title">Behavior &amp; Shortcuts</h3>
+                    <h3 class="settings-section-title">行为与快捷键</h3>
 
                     <div class="settings-group">
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-always-show-controls">
-                            <span>Always show widget controls</span>
+                            <span>始终显示组件控件</span>
                         </label>
-                        <small class="settings-help">Keep edit, delete, resize, and add controls visible at all times instead of only when you hover a widget.</small>
+                        <small class="settings-help">无需悬停即可查看编辑、删除、调整大小和添加按钮。</small>
                     </div>
 
                     <div class="settings-group">
                         <label class="settings-checkbox">
                             <input type="checkbox" id="toggle-screensaver">
-                            <span>Screensaver (idle clock)</span>
+                            <span>时钟屏保</span>
                         </label>
-                        <small class="settings-help">After a period of inactivity, show a full-screen drifting clock — useful for always-on/kiosk displays. Move the mouse or press any key to dismiss.</small>
+                        <small class="settings-help">空闲时显示全屏时钟，移动鼠标或按任意键退出。</small>
                         <div class="settings-group" id="screensaver-idle-group" style="margin-top: 10px; display: none;">
-                            <label class="settings-label">Idle timeout (minutes)</label>
+                            <label class="settings-label">空闲时间（分钟）</label>
                             <input type="number" class="settings-input" id="screensaver-minutes" min="1" max="120" step="1" value="5" style="max-width: 120px;">
                         </div>
                     </div>
 
                     <div class="settings-group">
-                        <label class="settings-label">Keyboard Shortcuts</label>
-                        <small class="settings-help" style="margin-bottom: 10px; display: block;">Click a field and press a key to set it. Leave blank to disable. Shortcuts are ignored while you're typing in a field. Tip: use the arrow keys to move between bookmarks and press Enter to open one.</small>
+                        <label class="settings-label">键盘快捷键</label>
+                        <small class="settings-help" style="margin-bottom: 10px; display: block;">点击输入框并按键设置经典桌面快捷键，留空停用。输入文字时快捷键暂时停用。</small>
                         <div class="keybind-row">
-                            <span class="keybind-label">Focus search</span>
+                            <span class="keybind-label">聚焦搜索栏</span>
                             <input type="text" class="keybind-input" data-binding="focusSearch" readonly placeholder="Unset">
                             <button type="button" class="keybind-clear" data-binding-clear="focusSearch" title="Clear">&times;</button>
                         </div>
                         <div class="keybind-row">
-                            <span class="keybind-label">Open settings</span>
+                            <span class="keybind-label">打开设置</span>
                             <input type="text" class="keybind-input" data-binding="openSettings" readonly placeholder="Unset">
                             <button type="button" class="keybind-clear" data-binding-clear="openSettings" title="Clear">&times;</button>
                         </div>
                         <div class="keybind-row">
-                            <span class="keybind-label">Toggle theme</span>
+                            <span class="keybind-label">切换主题</span>
                             <input type="text" class="keybind-input" data-binding="toggleTheme" readonly placeholder="Unset">
                             <button type="button" class="keybind-clear" data-binding-clear="toggleTheme" title="Clear">&times;</button>
                         </div>
                         <div class="keybind-row">
-                            <span class="keybind-label">Toggle fullscreen</span>
+                            <span class="keybind-label">切换全屏</span>
                             <input type="text" class="keybind-input" data-binding="toggleFullscreen" readonly placeholder="Unset">
                             <button type="button" class="keybind-clear" data-binding-clear="toggleFullscreen" title="Clear">&times;</button>
                         </div>
                         <div class="keybind-row">
-                            <span class="keybind-label">Refresh dashboard</span>
+                            <span class="keybind-label">刷新桌面</span>
                             <input type="text" class="keybind-input" data-binding="refresh" readonly placeholder="Unset">
                             <button type="button" class="keybind-clear" data-binding-clear="refresh" title="Clear">&times;</button>
                         </div>
@@ -4995,15 +4903,15 @@
                         <div class="toggle-grid">
                             <label class="settings-checkbox">
                                 <input type="checkbox" id="toggle-focus" checked>
-                                <span>Daily Focus</span>
+                                <span>每日目标</span>
                             </label>
                             <label class="settings-checkbox">
                                 <input type="checkbox" id="toggle-todos" checked>
-                                <span>To-Do List</span>
+                                <span>待办清单</span>
                             </label>
                             <label class="settings-checkbox">
                                 <input type="checkbox" id="toggle-sounds" checked>
-                                <span>Ambient Sounds</span>
+                                <span>环境音</span>
                             </label>
                         </div>
                     </div>
@@ -5014,7 +4922,7 @@
                         <div class="widget-settings-header">
                             <label class="settings-checkbox">
                                 <input type="checkbox" id="toggle-weather">
-                                <span>Weather</span>
+                                <span>天气</span>
                             </label>
                         </div>
                         <div class="widget-settings-extra" id="weather-settings-extra" style="display: none;">
@@ -5134,19 +5042,19 @@
 
                 <!-- Data -->
                 <div class="settings-section" id="section-data">
-                    <h3 class="settings-section-title">Data</h3>
+                    <h3 class="settings-section-title">数据</h3>
                     <div style="display: flex; gap: 12px;">
                         <button class="settings-action-btn" id="export-settings">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
                             </svg>
-                            Export
+                            导出
                         </button>
                         <button class="settings-action-btn" id="import-settings">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                             </svg>
-                            Import
+                            导入
                         </button>
                         <input type="file" id="import-file" accept=".json">
                     </div>
@@ -5155,13 +5063,13 @@
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9M12 7v5l3 2"></path>
                             </svg>
-                            Reset Layout
+                            重置布局
                         </button>
                         <button class="settings-action-btn" id="reset-defaults" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                             </svg>
-                            Reset to Defaults
+                            恢复默认设置
                         </button>
                     </div>
                 </div>
@@ -5182,7 +5090,7 @@
     <div class="modal-overlay" id="shortcut-modal" role="dialog" aria-modal="true" aria-labelledby="shortcut-modal-title">
         <div class="modal">
             <div class="modal-header">
-                <h2 class="modal-title" id="shortcut-modal-title">Add Shortcut</h2>
+                <h2 class="modal-title" id="shortcut-modal-title">添加网站</h2>
                 <button class="modal-close" id="shortcut-modal-close" aria-label="Close dialog">
                     <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -5191,24 +5099,24 @@
             </div>
             <form class="shortcut-form" id="shortcut-form">
                 <div class="settings-group">
-                    <label class="settings-label">Name</label>
+                    <label class="settings-label">网站名称</label>
                     <input type="text" class="settings-input" id="shortcut-name" placeholder="Google" required>
                 </div>
                 <div class="settings-group">
-                    <label class="settings-label">URL</label>
+                    <label class="settings-label">网址</label>
                     <input type="url" class="settings-input" id="shortcut-url" placeholder="https://google.com" required>
                 </div>
                 <div class="settings-group">
-                    <label class="settings-label">Custom Icon URL (optional)</label>
+                    <label class="settings-label">自定义图标地址（可选）</label>
                     <input type="url" class="settings-input" id="shortcut-icon-url" placeholder="https://example.com/icon.png">
                     <small class="settings-help">Leave empty to auto-detect via <a href="https://dashboardicons.com" target="_blank" style="color: #667eea;">dashboardicons.com</a> with the site's favicon as fallback, or paste a URL from <a href="https://icons8.com" target="_blank" style="color: #667eea;">icons8.com</a>, <a href="https://simpleicons.org" target="_blank" style="color: #667eea;">simpleicons.org</a>, or any image CDN</small>
                 </div>
                 <div class="settings-group">
-                    <label class="settings-label">Icon Background Color</label>
+                    <label class="settings-label">图标背景颜色</label>
                     <div style="display: flex; align-items: center; gap: 12px;">
                         <label class="settings-checkbox" style="margin: 0; white-space: nowrap;">
                             <input type="checkbox" id="shortcut-use-default-color" checked>
-                            <span>Use default</span>
+                            <span>使用默认颜色</span>
                         </label>
                         <div class="color-picker-wrapper" id="shortcut-color-picker-row" style="opacity: 0.4;">
                             <input type="color" class="color-picker" id="shortcut-bg-color" value="#667eea" disabled>
@@ -5217,20 +5125,20 @@
                     </div>
                 </div>
                 <div class="settings-group">
-                    <label class="settings-label">Folder</label>
+                    <label class="settings-label">网站分组</label>
                     <select class="settings-input" id="shortcut-folder" style="padding: 10px 12px;">
-                        <option value="">No folder</option>
+                        <option value="">未分组</option>
                     </select>
                 </div>
                 <div class="settings-group">
-                    <label class="settings-label">Open In</label>
+                    <label class="settings-label">打开方式</label>
                     <div class="bg-type-toggle">
-                        <button type="button" class="bg-type-btn active" data-target="_self">Same Tab</button>
-                        <button type="button" class="bg-type-btn" data-target="_blank">New Tab</button>
+                        <button type="button" class="bg-type-btn active" data-target="_self">当前标签页</button>
+                        <button type="button" class="bg-type-btn" data-target="_blank">新标签页</button>
                     </div>
                     <input type="hidden" id="shortcut-target" value="_self">
                 </div>
-                <button type="submit" class="settings-save">Save Shortcut</button>
+                <button type="submit" class="settings-save">保存网站</button>
             </form>
         </div>
     </div>
@@ -5359,24 +5267,24 @@
     <!-- Supabase-backed Markdown Knowledge Base -->
     <div class="lightbox" id="knowledge-lightbox" role="dialog" aria-modal="true" aria-label="Knowledge base">
         <div class="lightbox-header">
-            <span class="lightbox-title">📚 Knowledge Base</span>
+            <span class="lightbox-title">知识库</span>
             <div class="lightbox-tools">
-                <button class="tool-btn" id="knowledge-new">New</button>
-                <button class="tool-btn" id="knowledge-save">Save</button>
-                <button class="tool-btn" id="knowledge-edit-btn">Edit</button>
-                <button class="tool-btn" id="knowledge-preview-btn">Preview</button>
-                <button class="tool-btn" id="knowledge-delete">Delete</button>
+                <button class="tool-btn" id="knowledge-new">新建</button>
+                <button class="tool-btn" id="knowledge-save">保存</button>
+                <button class="tool-btn" id="knowledge-edit-btn">编辑</button>
+                <button class="tool-btn" id="knowledge-preview-btn">预览</button>
+                <button class="tool-btn" id="knowledge-delete">删除</button>
             </div>
-            <button class="lightbox-close" id="close-knowledge" aria-label="Close knowledge base">✕ Close</button>
+            <button class="lightbox-close" id="close-knowledge" aria-label="Close knowledge base">✕ 关闭</button>
         </div>
         <div class="personal-space-workspace">
             <aside class="personal-space-sidebar">
-                <input class="settings-input" id="knowledge-search" type="search" placeholder="Search notes…" aria-label="Search notes">
+                <input class="settings-input" id="knowledge-search" type="search" placeholder="搜索笔记…" aria-label="Search notes">
                 <div class="personal-space-list" id="knowledge-list"></div>
             </aside>
             <section class="personal-space-editor">
-                <input class="settings-input" id="knowledge-title" maxlength="200" placeholder="Note title" aria-label="Note title">
-                <input class="settings-input" id="knowledge-tags" placeholder="Tags, separated by commas" aria-label="Note tags">
+                <input class="settings-input" id="knowledge-title" maxlength="200" placeholder="笔记标题" aria-label="笔记标题">
+                <input class="settings-input" id="knowledge-tags" placeholder="标签，以英文逗号分隔" aria-label="Note tags">
                 <textarea class="personal-space-textarea" id="knowledge-content" placeholder="# Markdown note" aria-label="Markdown note content"></textarea>
                 <div class="personal-space-preview notepad-md-preview hidden" id="knowledge-preview"></div>
                 <div class="personal-space-status" id="knowledge-status" role="status"></div>
@@ -5387,16 +5295,16 @@
     <!-- Supabase Private Storage Manager -->
     <div class="lightbox" id="files-lightbox" role="dialog" aria-modal="true" aria-label="Private files">
         <div class="lightbox-header">
-            <span class="lightbox-title">🔒 Private Files</span>
+            <span class="lightbox-title">私人云盘</span>
             <div class="lightbox-tools">
-                <label class="tool-btn" for="file-upload-input" style="cursor: pointer;">Upload</label>
+                <label class="tool-btn" for="file-upload-input" style="cursor: pointer;">上传</label>
                 <input id="file-upload-input" type="file" multiple hidden>
             </div>
-            <button class="lightbox-close" id="close-files" aria-label="Close private files">✕ Close</button>
+            <button class="lightbox-close" id="close-files" aria-label="Close private files">✕ 关闭</button>
         </div>
         <div class="personal-space-editor" style="height: calc(100vh - 72px);">
-            <input class="settings-input" id="file-search" type="search" placeholder="Search files…" aria-label="Search files">
-            <small class="settings-help" style="display: block; margin: -4px 0 8px;">All file types are supported. Maximum 50 MB per file.</small>
+            <input class="settings-input" id="file-search" type="search" placeholder="搜索文件…" aria-label="Search files">
+            <small class="settings-help" style="display: block; margin: -4px 0 8px;">支持所有类型的文件，每个文件最大 50 MB。</small>
             <div class="personal-space-status" id="file-status" role="status"></div>
             <div class="personal-space-file-list" id="file-list"></div>
         </div>
@@ -5911,19 +5819,19 @@
                 signedOut.classList.add('hidden');
                 signedIn.classList.remove('hidden');
                 if (dot) { dot.className = 'sync-dot'; }
-                if (text) text.textContent = message || 'Connected';
+                if (text) text.textContent = message || '已连接';
             } else if (state === 'signed-out') {
                 signedOut.classList.remove('hidden');
                 signedIn.classList.add('hidden');
             } else if (state === 'syncing') {
                 if (dot) { dot.className = 'sync-dot syncing'; }
-                if (text) text.textContent = message || 'Syncing...';
+                if (text) text.textContent = message || '同步中…';
             } else if (state === 'synced') {
                 if (dot) { dot.className = 'sync-dot'; }
-                if (text) text.textContent = message || 'Synced just now';
+                if (text) text.textContent = message || '刚刚同步';
             } else if (state === 'error') {
                 if (dot) { dot.className = 'sync-dot error'; }
-                if (text) text.textContent = message || 'Sync error';
+                if (text) text.textContent = message || '同步失败';
             }
         }
 
@@ -6069,7 +5977,7 @@
         function renameFolder(id) {
             const folder = shortcutFolders.find(f => f.id === id);
             if (!folder) return;
-            const newName = prompt('Rename folder:', folder.name);
+            const newName = prompt('重命名分组', folder.name);
             if (newName && newName.trim()) {
                 folder.name = newName.trim();
                 saveShortcutFolders();
@@ -6079,7 +5987,7 @@
         }
 
         function deleteFolder(id) {
-            if (!confirm('Delete this folder? Bookmarks will be moved to ungrouped.')) return;
+            if (!confirm('删除此分组？其中的网站将移至未分组。')) return;
             shortcuts.forEach(s => { if (s.folder === id) s.folder = null; });
             shortcutFolders = shortcutFolders.filter(f => f.id !== id);
             saveShortcutFolders();
@@ -6115,7 +6023,7 @@
         function populateFolderDropdown(selectedFolderId) {
             const select = document.getElementById('shortcut-folder');
             if (!select) return;
-            select.innerHTML = '<option value="">No folder</option>' +
+            select.innerHTML = '<option value="">未分组</option>' +
                 shortcutFolders.map(f =>
                     '<option value="' + f.id + '"' + (f.id === selectedFolderId ? ' selected' : '') + '>' + escapeHtml(f.name) + '</option>'
                 ).join('');
@@ -6463,7 +6371,7 @@
         function applySettings() {
             applyTheme();
             // Page title
-            document.title = settings.pageTitle || 'MyKK Dashboard';
+            document.title = document.documentElement.classList.contains('au-on') ? 'Personal Space · Aurora' : settings.pageTitle || 'MyKK Dashboard';
             // Custom favicon
             applyFavicon();
             // User custom CSS
@@ -6774,6 +6682,7 @@
         }
 
         function renderTodos() {
+            document.dispatchEvent(new Event('tasks-changed'));
             const list = document.getElementById('todos-list');
             if (!list) return;
             const count = document.getElementById('todos-count');
@@ -7088,6 +6997,7 @@
         }
 
         function renderShortcuts() {
+            document.dispatchEvent(new Event('bookmarks-changed'));
             const container = document.getElementById('shortcuts-grid');
             const hasFolders = isExtensionSubscriptionActive() && shortcutFolders.length > 0;
             const ungrouped = hasFolders ? shortcuts.filter(s => !s.folder) : shortcuts;
@@ -7179,7 +7089,7 @@
             if (!shortcut) return;
 
             editingShortcutId = id;
-            document.getElementById('shortcut-modal-title').textContent = 'Edit Shortcut';
+            document.getElementById('shortcut-modal-title').textContent = '编辑网站';
             document.getElementById('shortcut-name').value = shortcut.name;
             document.getElementById('shortcut-url').value = shortcut.url;
             document.getElementById('shortcut-icon-url').value = shortcut.iconUrl || '';
@@ -10529,6 +10439,7 @@
 
         function initGlobalShortcuts() {
             document.addEventListener('keydown', (e) => {
+                if (document.documentElement.classList.contains('au-on')) return;
                 if (e.metaKey || e.ctrlKey || e.altKey) return;
 
                 const t = e.target;
@@ -10632,7 +10543,7 @@
 
             settingsBack.addEventListener('click', () => {
                 if (settingsSnapshot && JSON.stringify(settings) !== settingsSnapshot) {
-                    if (confirm('You have unsaved changes. Save before leaving?')) {
+                    if (confirm('有未保存的修改，离开前保存吗？')) {
                         saveSettings();
                         applySettings();
                     } else {
@@ -11078,7 +10989,7 @@
             const shortcutForm = document.getElementById('shortcut-form');
 
             addShortcutBtn.addEventListener('click', () => {
-                document.getElementById('shortcut-modal-title').textContent = 'Add Shortcut';
+                document.getElementById('shortcut-modal-title').textContent = '添加网站';
                 document.getElementById('shortcut-name').value = '';
                 document.getElementById('shortcut-url').value = '';
                 document.getElementById('shortcut-icon-url').value = '';
@@ -11462,5 +11373,7 @@
         }
     </script>
     <script src="personal-space.js"></script>
+    <script src="landscape.js"></script>
+    <script src="aurora.js"></script>
 </body>
 </html>

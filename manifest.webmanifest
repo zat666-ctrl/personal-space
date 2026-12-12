@@ -1,13 +1,13 @@
 {
   "name": "Personal Space",
   "short_name": "Personal Space",
-  "description": "A private personal dashboard, Markdown knowledge base, and file library.",
+  "description": "Aurora 个人桌面、知识库和私人云盘。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#1a1a2e",
-  "theme_color": "#667eea",
+  "background_color": "#090e1c",
+  "theme_color": "#090e1c",
   "categories": ["productivity", "utilities"],
   "icons": [
     {

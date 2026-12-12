@@ -142,8 +142,14 @@
             lastLoadedUserId = null;
             notes = [];
             files = [];
+            activeNoteId = null;
+            for (const id of ['knowledge-title','knowledge-tags','knowledge-content','knowledge-search','file-search']) {
+                document.getElementById(id).value = '';
+            }
+            document.getElementById('knowledge-preview').replaceChildren();
             renderKnowledgeList();
             renderFileList();
+            document.dispatchEvent(new Event('library-ready'));
             return;
         }
 
@@ -157,11 +163,12 @@
         lastLoadedUserId = currentUser.id;
         await syncFromCloud();
         await Promise.all([loadNotes(), loadFiles()]);
+        document.dispatchEvent(new Event('library-ready'));
     }
 
     initFirebase = function initSupabase() {
         if (!configured() || !window.supabase?.createClient) {
-            setAuthMessage('Supabase is not configured for this build.', true);
+            setAuthMessage('云服务未配置或未能加载，请检查网络连接。', true);
             return false;
         }
         if (personalSpaceClient) return true;
@@ -194,12 +201,12 @@
         const email = document.getElementById('cloud-email')?.value.trim();
         const password = document.getElementById('cloud-password')?.value || '';
         if (!email || !password) {
-            setAuthMessage('Enter your email and password.', true);
+            setAuthMessage('请输入邮箱和密码。', true);
             return;
         }
-        setAuthMessage('Signing in…');
+        setAuthMessage('登录中…');
         const { error } = await personalSpaceClient.auth.signInWithPassword({ email, password });
-        setAuthMessage(error ? error.message : 'Signed in.', Boolean(error));
+        setAuthMessage(error ? error.message : '已登录。', Boolean(error));
     };
 
     async function signUpUser() {
@@ -207,18 +214,18 @@
         const email = document.getElementById('cloud-email')?.value.trim();
         const password = document.getElementById('cloud-password')?.value || '';
         if (!email || password.length < 8) {
-            setAuthMessage('Use a valid email and a password of at least 8 characters.', true);
+            setAuthMessage('请输入有效邮箱和至少 8 位密码。', true);
             return;
         }
-        setAuthMessage('Creating account…');
+        setAuthMessage('正在创建账号…');
         const { data, error } = await personalSpaceClient.auth.signUp({
             email,
             password,
             options: { emailRedirectTo: window.location.href.split('#')[0] }
         });
         if (error) setAuthMessage(error.message, true);
-        else if (!data.session) setAuthMessage('Check your email to confirm the account, then sign in.');
-        else setAuthMessage('Account created and signed in.');
+        else if (!data.session) setAuthMessage('请在邮箱中确认注册，然后登录。');
+        else setAuthMessage('已注册并登录。');
     }
 
     signOutUser = async function signOutSupabase() {
@@ -245,12 +252,12 @@
         const { error } = await personalSpaceClient
             .from('dashboard_state')
             .upsert(payload, { onConflict: 'user_id' });
-        updateCloudSyncUI(error ? 'error' : 'synced', error ? error.message : 'Synced just now');
+        updateCloudSyncUI(error ? 'error' : 'synced', error ? error.message : '刚刚同步');
     };
 
     syncFromCloud = async function syncStateFromSupabase() {
         if (!personalSpaceClient || !currentUser) return;
-        updateCloudSyncUI('syncing', 'Pulling…');
+        updateCloudSyncUI('syncing', '正在加载…');
         const { data, error } = await personalSpaceClient
             .from('dashboard_state')
             .select('*')
@@ -265,7 +272,7 @@
             return;
         }
         applyCloudState(data);
-        updateCloudSyncUI('synced', 'Pulled from cloud');
+        updateCloudSyncUI('synced', '已从云端加载');
     };
 
     function queueCloudSync() {
@@ -276,10 +283,12 @@
 
     async function loadNotes() {
         if (!personalSpaceClient || !currentUser) return;
+        const owner = currentUser.id;
         const { data, error } = await personalSpaceClient
             .from('notes')
             .select('*')
             .order('updated_at', { ascending: false });
+        if (currentUser?.id !== owner) return;
         if (error) {
             setKnowledgeStatus(error.message, true);
             return;
@@ -304,7 +313,7 @@
             return !query || haystack.includes(query);
         });
         if (!filtered.length) {
-            list.innerHTML = '<div class="personal-space-empty">No matching notes.</div>';
+            list.innerHTML = '<div class="personal-space-empty">没有匹配的笔记。</div>';
             return;
         }
         list.innerHTML = filtered.map((note) => `
@@ -337,7 +346,7 @@
         document.getElementById('knowledge-content').value = '';
         showKnowledgeEditor();
         renderKnowledgeList();
-        setKnowledgeStatus('New note');
+        setKnowledgeStatus('新笔记');
         document.getElementById('knowledge-title').focus();
     }
 
@@ -348,10 +357,10 @@
         const tags = document.getElementById('knowledge-tags').value
             .split(',').map((tag) => tag.trim()).filter(Boolean);
         if (!title) {
-            setKnowledgeStatus('A title is required.', true);
+            setKnowledgeStatus('请输入标题。', true);
             return;
         }
-        setKnowledgeStatus('Saving…');
+        setKnowledgeStatus('正在保存…');
         let result;
         if (activeNoteId) {
             result = await personalSpaceClient
@@ -373,11 +382,11 @@
         }
         activeNoteId = result.data.id;
         await loadNotes();
-        setKnowledgeStatus('Saved');
+        setKnowledgeStatus('已保存');
     }
 
     async function deleteNote() {
-        if (!activeNoteId || !confirm('Delete this note?')) return;
+        if (!activeNoteId || !confirm('确定删除这篇笔记吗？')) return;
         const { error } = await personalSpaceClient.from('notes').delete().eq('id', activeNoteId);
         if (error) {
             setKnowledgeStatus(error.message, true);
@@ -386,7 +395,7 @@
         activeNoteId = null;
         await loadNotes();
         newNote();
-        setKnowledgeStatus('Deleted');
+        setKnowledgeStatus('已删除');
     }
 
     function showKnowledgePreview() {
@@ -404,10 +413,12 @@
 
     async function loadFiles() {
         if (!personalSpaceClient || !currentUser) return;
+        const owner = currentUser.id;
         const { data, error } = await personalSpaceClient
             .from('files')
             .select('*')
             .order('created_at', { ascending: false });
+        if (currentUser?.id !== owner) return;
         if (error) {
             setFileStatus(error.message, true);
             return;
@@ -436,7 +447,7 @@
         const query = (document.getElementById('file-search')?.value || '').trim().toLowerCase();
         const filtered = files.filter((file) => !query || file.name.toLowerCase().includes(query));
         if (!filtered.length) {
-            list.innerHTML = '<div class="personal-space-empty">No matching files.</div>';
+            list.innerHTML = '<div class="personal-space-empty">没有匹配的文件。</div>';
             return;
         }
         list.innerHTML = filtered.map((file) => `
@@ -446,8 +457,8 @@
                     <small>${formatBytes(file.size_bytes)} · ${new Date(file.created_at).toLocaleString()}</small>
                 </div>
                 <div class="personal-space-toolbar">
-                    <button class="tool-btn" data-file-open="${file.id}">Open</button>
-                    <button class="tool-btn" data-file-delete="${file.id}">Delete</button>
+                    <button class="tool-btn" data-file-open="${file.id}">打开</button>
+                    <button class="tool-btn" data-file-delete="${file.id}">删除</button>
                 </div>
             </div>
         `).join('');
@@ -471,10 +482,10 @@
         const failures = [];
         for (const file of selected) {
             if (file.size > MAX_FILE_BYTES) {
-                failures.push(`${file.name}: exceeds the 50 MB limit`);
+                failures.push(`${file.name} 超过 50 MB 限制`);
                 continue;
             }
-            setFileStatus(`Uploading ${file.name}…`);
+            setFileStatus(`正在上传 ${file.name}…`);
             // Supabase object keys are kept ASCII-only. The original filename,
             // including Chinese characters, is preserved in public.files.name.
             const objectPath = `${currentUser.id}/${storageObjectName(file.name)}`;
@@ -502,9 +513,9 @@
         document.getElementById('file-upload-input').value = '';
         await loadFiles();
         if (failures.length) {
-            setFileStatus(`${uploadedCount} uploaded; ${failures.join(' | ')}`, true);
+            setFileStatus(`已上传 ${uploadedCount} 个文件，${failures.join(' | ')}`, true);
         } else if (uploadedCount) {
-            setFileStatus(`${uploadedCount} file${uploadedCount === 1 ? '' : 's'} uploaded successfully.`);
+            setFileStatus(`已上传 ${uploadedCount} 个文件。`);
         }
     }
 
@@ -520,7 +531,7 @@
 
     async function deleteFile(id) {
         const file = files.find((item) => item.id === id);
-        if (!file || !confirm(`Delete ${file.name}?`)) return;
+        if (!file || !confirm(`确定删除 ${file.name} 吗？`)) return;
         const storageResult = await personalSpaceClient.storage.from(STORAGE_BUCKET).remove([file.object_path]);
         if (storageResult.error) {
             setFileStatus(storageResult.error.message, true);
@@ -530,7 +541,7 @@
         if (error) setFileStatus(error.message, true);
         else {
             await loadFiles();
-            setFileStatus('Deleted');
+            setFileStatus('已删除');
         }
     }
 
@@ -637,12 +648,52 @@
         loadFiles();
     }
 
+    window.spaceLibrary = {
+        search(query, type) {
+            if (!currentUser) return [];
+            const results = [];
+            const matches = text => text.toLowerCase().includes(query);
+            if (type !== '#') {
+                for (const note of notes) {
+                    if (matches([note.title, note.content, ...(note.tags || [])].join(' '))) {
+                        results.push({ label: note.title, action: 'knowledge', id: note.id });
+                    }
+                }
+            }
+            if (type !== '@') {
+                for (const file of files) {
+                    if (matches(file.name)) results.push({ label: file.name, action: 'files', id: file.id });
+                }
+            }
+            return results;
+        },
+        open(action, id) {
+            if (!currentUser) return;
+            if (action === 'knowledge') {
+                openKnowledgeBase();
+                if (id) openNote(id);
+            } else {
+                openFileManager();
+                const input = document.getElementById('file-search');
+                input.value = files.find(file => file.id === id)?.name || '';
+                renderFileList();
+            }
+        }
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('cloud-signup-btn')?.addEventListener('click', signUpUser);
         document.getElementById('knowledge-btn')?.addEventListener('click', openKnowledgeBase);
         document.getElementById('files-btn')?.addEventListener('click', openFileManager);
-        document.getElementById('close-knowledge')?.addEventListener('click', () => closeOverlay(document.getElementById('knowledge-lightbox')));
-        document.getElementById('close-files')?.addEventListener('click', () => closeOverlay(document.getElementById('files-lightbox')));
+        for (const key of ['knowledge', 'files']) {
+            document.getElementById('close-' + key).addEventListener('click', () => {
+                closeOverlay(document.getElementById(key + '-lightbox'));
+                if (location.hash === '#/' + key) {
+                    if (history.state?.aurora) history.back();
+                    else history.replaceState(null, '', location.pathname + location.search);
+                }
+            });
+        }
         document.getElementById('knowledge-new')?.addEventListener('click', newNote);
         document.getElementById('knowledge-save')?.addEventListener('click', saveNote);
         document.getElementById('knowledge-delete')?.addEventListener('click', deleteNote);

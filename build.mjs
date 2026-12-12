@@ -49,6 +49,9 @@ const assets = [
     'sitemap-index.xml',
     'personal-space.css',
     'personal-space.js',
+    'aurora.css',
+    'aurora.js',
+    'landscape.js',
     'games'
 ];
 

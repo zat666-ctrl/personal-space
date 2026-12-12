@@ -112,6 +112,7 @@ try {
     // Existing dashboard smoke test: keep bookmarks/settings untouched.
     const errors = []; page.on('pageerror', error => errors.push(error.message));
     await page.goto(base, { waitUntil: 'domcontentloaded' });
+    await page.locator('#aurora aside [data-act="classic"]').click();
     await page.locator('.games-nav-link').waitFor();
     assert.equal((await page.locator('.games-nav-link').textContent()).trim(), '🎮');
     await page.locator('#actions-widget').screenshot({ path: '.evaluation/toolbar-icon-only.png' });
